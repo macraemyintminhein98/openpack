@@ -2,7 +2,7 @@
 'use strict';
 // Writes docs/burmese-review.csv: every Burmese label next to its English meaning, with empty
 // columns for a native speaker to fill in. Opens in Excel, LibreOffice or Google Sheets.
-// Re-run after changing portal/strings.js:  node scripts/make-review-sheet.js
+// Re-run after changing portal/strings.js or the Android strings.xml files:  node scripts/make-review-sheet.js
 const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('../lib/portal-data');
@@ -35,6 +35,21 @@ for (const meta of lessonIndex.lessons) {
   l.steps.forEach((s, n) => rows.push([`${id}: step ${n + 1}`, 'Lesson step', s.en, s.my, '', '', '']));
   (l.why || []).forEach((s, n) => rows.push([`${id}: why ${n + 1}`, 'Lesson "Why" tab', s.en, s.my, '', '', '']));
   (l.tips || []).forEach((s, n) => rows.push([`${id}: tip ${n + 1}`, 'Lesson "Tips" tab', s.en, s.my, '', '', '']));
+}
+
+// Android app: its own buttons, menu, dialogs and notification.
+const xml = (f) => {
+  const out = {};
+  const txt = fs.readFileSync(path.join(root, 'android/app/src/main/res', f, 'strings.xml'), 'utf8');
+  for (const m of txt.matchAll(/<string name="([^"]+)">([\s\S]*?)<\/string>/g)) {
+    out[m[1]] = m[2].replace(/\\n/g, ' / ').replace(/\\'/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  }
+  return out;
+};
+const aEn = xml('values');
+const aMy = xml('values-my');
+for (const k of Object.keys(aEn)) {
+  if (aMy[k]) rows.push([`android.${k}`, 'Android app (%s, %1$d are filled in by the app: keep them)', aEn[k], aMy[k], '', '', '']);
 }
 
 const extra = [['bundle/START-HERE.txt', 'Instructions file'], ['README.my.md', 'Burmese README'], ['portal/index.html', 'Shown when JavaScript is off']];

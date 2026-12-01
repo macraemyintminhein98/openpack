@@ -69,7 +69,7 @@ Needs Java 17 or newer and an Android SDK (`ANDROID_HOME`). Android Studio provi
 node bin/openpack.js build packs/example --key keys/openpack.key
 
 # 2. Build the app with that pack and the PUBLIC key inside
-#    (add a second public key to build in a spare: ... keys/openpack.pub spare/openpack.pub)
+#    (add a second public key to build in a spare: ... keys/openpack.pub keys/spare/openpack.pub)
 scripts/build-android.sh dist/example-<version> keys/openpack.pub
 # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -116,12 +116,13 @@ and shapes Burmese text is unverified until someone opens it on one.
 ## Release build (the one you give to people)
 
 ```bash
-# once: make your keystore and keep it offline with a backup
-keytool -genkeypair -v -keystore keys/openpack-release.jks -alias openpack -keyalg RSA -keysize 4096 -validity 20000
-cp android/keystore.properties.example android/keystore.properties   # then fill in the passwords
+# once, on your own computer: makes the pack key, a spare, the app keystore and its settings file.
+# It asks you for one password, never overwrites anything, and then builds the app.
+scripts/setup-keys.sh
 
-# every release
-scripts/build-android.sh dist/<pack> keys/openpack.pub spare/openpack.pub
+# every release after that
+node bin/openpack.js build packs/<your pack> --key keys/openpack.key
+scripts/build-android.sh dist/<pack> keys/openpack.pub keys/spare/openpack.pub
 # -> android/app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -131,8 +132,8 @@ scripts/build-android.sh dist/<pack> keys/openpack.pub spare/openpack.pub
 ## Two keys, both yours
 
 1. **Pack key** (ed25519, `openpack keygen`): its public half is built into the app. The app opens
-   only packs signed with the private half. Make a second one as a spare (`openpack keygen spare`),
-   build both public halves in, and keep the spare's private half offline, somewhere else.
+   only packs signed with the private half. `scripts/setup-keys.sh` also makes a spare in `keys/spare`;
+   both public halves are built in. Move the spare's private half offline, somewhere else.
 2. **App signing key** (Android keystore): Android only installs an update over an app signed with
    the same key. The debug build uses a throwaway key that every computer generates for itself, so
    debug builds from two computers cannot update each other. Before giving the app to anyone,

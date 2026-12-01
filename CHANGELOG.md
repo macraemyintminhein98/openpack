@@ -13,6 +13,9 @@
 - The page no longer needs `fetch` or `Promise` (plain XMLHttpRequest), so never-updated browsers on
   Android 4.4 to 6 can load it. A test fails if a post-2013 browser feature is used. Lesson tabs wrap
   on 240-pixel screens. `OP_OLD=1` runs the browser suite with newer features removed.
+- `scripts/setup-keys.sh`: one command on your own computer makes the pack key, a spare, the app
+  keystore and its settings, refuses to overwrite, checks nothing secret is tracked, then builds.
+- The Android app's own labels are now in the Burmese review sheet.
 - Share page: when the server is the Android app, visitors see "Get the app" and "Get the library as one file".
 - Hardening: `manifest.js` must now be an exact copy of the signed manifest. Before, text placed before
   or after the manifest inside that file was not checked (Node and Go checks both fixed, tests added).
