@@ -40,6 +40,20 @@
         "type": "local",
         "path": "content/lesson.md"
       }
+    },
+    {
+      "id": "sharing-guide",
+      "title": "How to pass this library on (3 pages)",
+      "title_my": "ဤစာကြည့်တိုက်ကို လက်ဆင့်ကမ်းပုံ (၃ မျက်နှာ)",
+      "description": "A short picture guide. Also shows how PDF files open inside the library.",
+      "description_my": "ပုံပါ လမ်းညွှန်အတို။ PDF ဖိုင်များ စာကြည့်တိုက်အတွင်း ပွင့်ပုံကိုလည်း ပြသည်။",
+      "category": "about",
+      "license": "CC0-1.0",
+      "attribution": "OpenPack contributors",
+      "source": {
+        "type": "local",
+        "path": "content/sharing-guide.pdf"
+      }
     }
   ]
 }

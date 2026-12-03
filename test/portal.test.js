@@ -109,6 +109,15 @@ test('the page uses nothing a 2013 phone browser lacks (Android 4.4, Chromium 30
       .replace(/'(?:[^'\\\n]|\\.)*'/g, "''").replace(/"(?:[^"\\\n]|\\.)*"/g, '""'); // words inside labels do not count
     for (const [re, name] of banned) { assert.ok(!re.test(code), f + ' uses ' + name + ': ' + (code.match(re) || [''])[0]); }
   }
+  // pdfview.js talks to PDF.js, whose answers come as promises (PDF.js supplies its own Promise
+  // on browsers without one). Everything else on the list still applies to it.
+  const pdfCode = fs.readFileSync(path.join(portalDir, 'pdfview.js'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/'(?:[^'\\\n]|\\.)*'/g, "''");
+  for (const [re, name] of banned) {
+    if (name === '.then()' || name === 'Promise') continue;
+    assert.ok(!re.test(pdfCode), 'pdfview.js uses ' + name);
+  }
+  assert.ok(!/=>|\b(let|const)\s|`/.test(pdfCode), 'pdfview.js: newer syntax');
   const css = fs.readFileSync(path.join(portalDir, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [re, name] of [[/var\(--/, 'CSS variables'], [/display:\s*(inline-)?grid/, 'grid'], [/\bgap:/, 'gap'], [/clamp\(|min\(|max\(/, 'clamp/min/max'],
     [/position:\s*sticky/, 'sticky'], [/aspect-ratio/, 'aspect-ratio'], [/:is\(|:where\(|:has\(/, ':is/:where/:has'], [/\binset:/, 'inset']]) {

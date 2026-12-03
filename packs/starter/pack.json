@@ -1,0 +1,62 @@
+{
+  "name": "starter",
+  "title": "Myanmar Starter Pack",
+  "title_my": "မြန်မာ အခြေခံ ပက်ကေ့ချ်",
+  "version": "auto",
+  "default_lang": "my",
+  "categories": [
+    { "id": "reference", "title": "Knowledge", "title_my": "ဗဟုသုတ", "icon": "book" },
+    { "id": "apps", "title": "Apps", "title_my": "အက်ပ်များ", "icon": "apps" }
+  ],
+  "items": [
+    {
+      "id": "wikipedia-my",
+      "title": "Wikipedia (Burmese), text only",
+      "title_my": "ဝီကီပီးဒီးယား (မြန်မာ)၊ စာသားသာ",
+      "description": "The free encyclopedia in Burmese, readable offline. October 2026 copy, without pictures so it fits on small phones. Open it with the Kiwix app.",
+      "description_my": "အင်တာနက်မလိုဘဲ ဖတ်နိုင်သော မြန်မာဘာသာ အခမဲ့ စွယ်စုံကျမ်း။ ၂၀၂၆ အောက်တိုဘာလ မိတ္တူ။ ဖုန်းအသေးများတွင် ဆံ့စေရန် ပုံများ မပါပါ။ Kiwix အက်ပ်ဖြင့် ဖွင့်ပါ။",
+      "category": "reference",
+      "kind": "zim",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix",
+      "source": {
+        "type": "http",
+        "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_my_all_nopic_2026-10.zim",
+        "sha256": "473d1617ece625cc9776d296d770c484c3c2734fbf966e7679f41e8364dc723b"
+      }
+    },
+    {
+      "id": "wiktionary-my",
+      "title": "Wiktionary (Burmese)",
+      "title_my": "ဝစ်ရှင်နရီ (မြန်မာ)",
+      "description": "A free dictionary, readable offline. October 2026 copy. Open it with the Kiwix app.",
+      "description_my": "အင်တာနက်မလိုဘဲ သုံးနိုင်သော အခမဲ့ အဘိဓာန်။ ၂၀၂၆ အောက်တိုဘာလ မိတ္တူ။ Kiwix အက်ပ်ဖြင့် ဖွင့်ပါ။",
+      "category": "reference",
+      "kind": "zim",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Wiktionary contributors, packaged by Kiwix",
+      "source": {
+        "type": "http",
+        "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_my_all_nopic_2026-10.zim",
+        "sha256": "764456db2a682e6bcda454f3d8c79f72ce5d83b482fb0b6062a0eab48712c0cd"
+      }
+    },
+    {
+      "id": "kiwix-android",
+      "title": "Kiwix 4.0.1: reader for the encyclopedia and dictionary",
+      "title_my": "Kiwix 4.0.1 - စွယ်စုံကျမ်းနှင့် အဘိဓာန် ဖတ်ရန် အက်ပ်",
+      "description": "Install this, then open the Wikipedia and Wiktionary files with it. Needs Android 7.1 or newer.",
+      "description_my": "ဤအက်ပ်ကို ထည့်သွင်းပြီး ဝီကီပီးဒီးယားနှင့် ဝစ်ရှင်နရီ ဖိုင်များကို ဖွင့်ပါ။ Android 7.1 နှင့်အထက် လိုအပ်သည်။",
+      "category": "apps",
+      "kind": "apk",
+      "license": "GPL-3.0",
+      "attribution": "Kiwix",
+      "source_code": "https://github.com/kiwix/kiwix-android",
+      "source": {
+        "type": "http",
+        "url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk",
+        "sha256": "1492b07b7982608f3a702c88fa6b963e2a0293291ebd73c0ad6cee564fb0f200"
+      }
+    }
+  ]
+}

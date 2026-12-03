@@ -31,7 +31,7 @@ test('build, sign and verify the example pack', async () => {
   const { priv, pub } = keygen(path.join(dir, 'keys'));
   const { outDir, manifest, signed } = await build(EXAMPLE, { key: priv, out: path.join(dir, 'dist'), version: 'test.1' });
   assert.ok(signed);
-  assert.strictEqual(manifest.items.length, 3 + standardLessons().length);
+  assert.strictEqual(manifest.items.length, 4 + standardLessons().length); // welcome, contribute, sample lesson, sharing guide (PDF)
   assert.ok(fs.existsSync(path.join(outDir, 'index.html')), 'portal copied into pack');
   const r = verifyPack(outDir, pub);
   assert.ok(r.ok, r.problems.join('; '));

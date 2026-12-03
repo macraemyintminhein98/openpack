@@ -110,6 +110,8 @@ window.OPENPACK_STRINGS = {
     l_sources: 'ကိုးကားချက်များ',
     l_unreviewed: 'ဤသင်ခန်းစာကို ကျွမ်းကျင်သူက မစစ်ဆေးရသေးပါ။',
     l_loading: 'ဖွင့်နေပါသည်…',
+    pdf_page: 'စာမျက်နှာ {n} / {m}',
+    pdf_error: 'ဤဖိုင်ကို ဤနေရာတွင် ပြ၍ မရပါ။ သိမ်းပြီး အခြားအက်ပ်ဖြင့် ဖွင့်ပါ။',
     l_error: 'သင်ခန်းစာကို ဖွင့်၍ မရပါ။ ဖိုလ်ဒါတစ်ခုလုံးကို မူရင်းမှ ပြန်ကူးပါ။',
 
     // Notice board (only when this pack is run from a hub's START file)
@@ -216,6 +218,8 @@ window.OPENPACK_STRINGS = {
     l_sources: 'Sources',
     l_unreviewed: 'This lesson has not yet been checked by an expert.',
     l_loading: 'Loading…',
+    pdf_page: 'Page {n} of {m}',
+    pdf_error: 'This file cannot be shown here. Save it and open it with another app.',
     l_error: 'This lesson could not be opened. Copy the whole folder again from the original.',
 
     notices: 'Notices',

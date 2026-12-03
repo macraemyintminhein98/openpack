@@ -2,7 +2,7 @@
 
 The library as an app. No browser steps, no Termux, no computer.
 
-Status: **test build 0.3.0. It has not been run on a real phone yet.** See "What has been tested".
+Status: **test build 0.4.0. It has not been run on a real phone yet.** See "What has been tested".
 
 ## What it does
 
@@ -11,6 +11,9 @@ Status: **test build 0.3.0. It has not been run on a real phone yet.** See "What
   open the address shown (or scan the QR code) in any browser. They do not need the app.
 - **Open a new pack**: pick a pack `.zip` from storage, a memory card or a Bluetooth transfer. It is
   only accepted if it is signed with a key built into the app and every file matches its hash.
+- **Reads PDFs itself**: a PDF opens inside the library, page under page, with no other app needed.
+  Visitors' browsers get the same reader. Pages are drawn as they scroll into view, so long
+  documents do not exhaust a cheap phone's memory.
 - **Write notices**: the phone's owner types the notice board; visitors can only read it.
 - Save buttons put a file where the person chooses (Downloads, a memory card).
 
@@ -51,7 +54,7 @@ no central server. Size was not a constraint; these were:
 - It cannot switch the hotspot on for you. Android does not allow apps to do that. Turn the hotspot
   on in Settings, then tap Share.
 - Offline Wikipedia (`.zim`) files can be carried and saved, but not read inside the app. Use the
-  Kiwix app for those. PDFs are saved and opened with the phone's PDF viewer.
+  Kiwix app for those.
 - A pack older than the one installed is only copied after asking. There is no hard block on going
   back to an older pack.
 
@@ -174,7 +177,7 @@ On a computer, in CI and by `scripts/build-android.sh`:
   bit is changed and accepted when intact. This caught one crash that only Android 5 would have hit.
 - Android lint with `NewApi` as a build-stopping error at minimum Android 4.4. It caught one call
   and one icon that Android 4.4 could not have used.
-- The browser suite (`scripts/browser-test.py`, 131 checks with the app's extras) run against the
+- The browser suite (`scripts/browser-test.py`, 140 checks with the app's extras) run against the
   app's server code, also with `OP_OLD=1` (newer browser features removed):
   `OP_LAN=<this computer's address> OP_SERVER="java -cp <classes>:<jars> org.openpack.core.ServeMain" python3 scripts/browser-test.py`
 

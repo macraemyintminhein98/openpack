@@ -218,3 +218,8 @@ html.dark .card details { border-top-color: #3a352b; }
 html.dark .filenote { background: #4a3d12; }
 .takeaway { margin-top: 14px; }
 .takeaway .act { display: inline-flex; }
+
+/* PDF reader */
+.pdfbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+.pdfbar .act.small { display: inline-flex; width: auto; min-height: 44px; padding: 8px 14px; margin: 0; font-size: .95rem; }
+.pdfpage { background: #fff; border: 1px solid #d8d2c4; margin: 0 0 10px; overflow: hidden; }

@@ -307,6 +307,40 @@ with sync_playwright() as p:
             check('app: the sharing phone itself is not offered a download of its own pack', po.locator('.takeaway').count() == 0)
             o.close()
 
+        # ---- PDF reader: a PDF opens inside the page, drawn page by page ----
+        rc = new_ctx(b, **phone(), accept_downloads=True)
+        pr = rc.new_page()
+        perr = []
+        pr.on('pageerror', lambda e: perr.append(str(e)))
+        pr.goto('http://localhost:18090/#/c/about')
+        pr.wait_for_selector('.card')
+        link = pr.locator('.card a.act[href="#/pdf/sharing-guide"]')
+        check('pdf: the card opens the built-in reader', link.count() == 1)
+        link.click()
+        pr.wait_for_selector('.pdfpage canvas', timeout=20000)
+        check('pdf: one frame for each of the three pages', pr.locator('.pdfpage').count() == 3, pr.locator('.pdfpage').count())
+        inked = pr.evaluate("""(function(){var c=document.querySelector('.pdfpage canvas');var d=c.getContext('2d').getImageData(0,0,c.width,Math.min(c.height,200)).data;var dark=0;for(var i=0;i<d.length;i+=4){if(d[i]<200||d[i+1]<200||d[i+2]<200){dark++;}}return dark;})()""")
+        check('pdf: the first page is really drawn (not a blank sheet)', inked > 500, inked)
+        check('pdf: says which page of how many', '3' in (pr.locator('#pdfcount').text_content() or ''), pr.locator('#pdfcount').text_content())
+        over = pr.evaluate('document.documentElement.scrollWidth - window.innerWidth')
+        check('pdf: pages fit the screen width', over <= 1, over)
+        pr.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+        pr.wait_for_selector('.pdfpage[data-page="3"] canvas', timeout=20000)
+        check('pdf: the last page is drawn after scrolling to it', True)
+        with pr.expect_download() as dl:
+            pr.click('.pdfbar a.act')
+        check('pdf: Save hands over the real file', open(dl.value.path(), 'rb').read(5) == b'%PDF-')
+        pr.click('.backbtn')
+        pr.wait_for_selector('.card')
+        check('pdf: no script errors', not perr, perr[:2])
+        rc.close()
+        fc = new_ctx(b, **phone())
+        pf = fc.new_page()
+        pf.goto('file://' + pack + '/index.html#/c/about')
+        pf.wait_for_selector('.card')
+        check('pdf: opened from a folder, the card stays a plain link to the file', pf.locator('.card a.act[href="content/about/sharing-guide.pdf"]').count() == 1)
+        fc.close()
+
         # ---- very small screens: cheap phones with 240 or 320 pixel wide displays ----
         for w, h in ((240, 320), (320, 480)):
             tiny = new_ctx(b, viewport={'width': w, 'height': h}, has_touch=True)

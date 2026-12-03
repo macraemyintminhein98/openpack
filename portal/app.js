@@ -127,7 +127,10 @@
 
   function card(i) {
     var d = describe(i), desc = pick(i, 'description');
-    var href = d.lesson ? '#/l/' + encodeURIComponent(i.id) : d.kiwix ? 'kiwix/' : encodeURI(i.path);
+    // A PDF opens in the built-in reader when the page comes from a server. Opened straight from a
+    // folder, browsers do not let a page read other files, so there it stays a plain link.
+    var inReader = canReadPdf(i);
+    var href = d.lesson ? '#/l/' + encodeURIComponent(i.id) : d.kiwix ? 'kiwix/' : inReader ? '#/pdf/' + encodeURIComponent(i.id) : encodeURI(i.path);
     var rows = '<dt>' + esc(t('d_size')) + '</dt><dd>' + size(i.bytes) + '</dd>' +
       '<dt>' + esc(t('d_license')) + '</dt><dd>' + esc(i.license) + (i.non_commercial ? ' · ' + esc(t('d_noncommercial')) : '') + '</dd>' +
       (i.attribution ? '<dt>' + esc(t('d_by')) + '</dt><dd>' + esc(i.attribution) + '</dd>' : '') +
@@ -258,6 +261,31 @@
     document.body.appendChild(el);
   }
   function both(v) { return v ? (state.set.lang === 'my' ? v.my : v.en) : ''; }
+  function canReadPdf(i) {
+    return ext(i.path) === 'pdf' && (i.kind || 'file') === 'file' && location.protocol !== 'file:' && !!window.OPENPACK_PDF &&
+      !!document.createElement('canvas').getContext;
+  }
+  // ---- PDF reader (pdfview.js draws the pages) ----
+  function viewPdf(id) {
+    var item = findItem(id);
+    if (!item || !canReadPdf(item)) { return backBtn() + emptyBox(); }
+    return '<a class="backbtn" href="#/c/' + encodeURIComponent(item.category) + '">' + ic('back') + esc(t('back')) + '</a>' +
+      '<h2 class="title">' + esc(pick(item, 'title')) + '</h2>' +
+      '<div class="pdfbar"><span id="pdfcount" class="muted"></span>' +
+      '<a class="act small" href="' + encodeURI(item.path) + '" download>' + ic('download') + esc(t('act_save')) + '</a></div>' +
+      '<div id="pdfpages"><p class="muted">' + esc(t('l_loading')) + '</p></div>';
+  }
+  function startPdf(id) {
+    var item = findItem(id), box = $('pdfpages'), total = 0;
+    if (!item || !box) { return; }
+    window.OPENPACK_PDF.start({
+      box: box, url: encodeURI(item.path),
+      onPages: function (n) { total = n; },
+      onShow: function (n) { var c = $('pdfcount'); if (c && total) { c.textContent = t('pdf_page').replace('{n}', n).replace('{m}', total); } },
+      onError: function () { var b = $('pdfpages'); if (b) { b.innerHTML = '<p class="filenote">' + esc(t('pdf_error')) + '</p>'; } }
+    });
+  }
+
   function viewLesson(id) {
     var item = findItem(id);
     if (!item || item.kind !== 'lesson') { return backBtn() + emptyBox(); }
@@ -348,6 +376,7 @@
     if (r.name === 'c') { html = viewCategory(r.arg); }
     else if (r.name === 's') { html = viewSearch(r.arg); }
     else if (r.name === 'l') { html = viewLesson(r.arg); }
+    else if (r.name === 'pdf') { html = viewPdf(r.arg); }
     else if (r.name === 'notices') { html = viewNotices(); }
     else if (r.name === 'settings') { html = viewSettings(); }
     else if (r.name === 'help') { html = viewHelp(); }
@@ -364,7 +393,9 @@
     if (r.name === 'help') { $('t-help').setAttribute('aria-current', 'page'); } else { $('t-help').removeAttribute('aria-current'); }
     if (r.name === 'settings') { $('t-set').setAttribute('aria-current', 'page'); } else { $('t-set').removeAttribute('aria-current'); }
     $('foot').textContent = t('footer');
+    if (window.OPENPACK_PDF) { window.OPENPACK_PDF.stop(); }
     $('view').innerHTML = html;
+    if (r.name === 'pdf' && $('pdfpages')) { startPdf(r.arg); }
     if (location.hash !== lastHash) { window.scrollTo(0, 0); lastHash = location.hash; }
   }
 

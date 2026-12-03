@@ -14,15 +14,31 @@ adding it**: collections mix licences.
 
 ## Starter pack
 
-`packs/starter/pack.json.example` has the Wikipedia entry ready. Steps:
+`packs/starter/pack.json` is a real, buildable pack (about 850 MB):
+
+| Item | File | Size | Licence |
+|---|---|---|---|
+| Wikipedia in Burmese, text only | `wikipedia_my_all_nopic_2026-10.zim` (Kiwix) | 717 MB | CC BY-SA 4.0 |
+| Wiktionary in Burmese | `wiktionary_my_all_nopic_2026-10.zim` (Kiwix) | 72 MB | CC BY-SA 4.0 |
+| Kiwix 4.0.1 reader app | `org.kiwix.kiwixmobile.standalone-4.0.1.apk` | 99 MB | GPL-3.0, source linked |
+| The nine survival lessons | built in | small | CC0 |
+
+Every download is pinned to a SHA-256: the two `.zim` values are the ones Kiwix publishes next to
+the files; the app's was computed from a download whose MD5 matched the one Kiwix publishes.
+The build stops if a file ever differs.
 
 ```bash
-cp packs/starter/pack.json.example packs/starter/pack.json
-# 1. open library.kiwix.org, filter language "Burmese", copy the real file name into "url"
-# 2. pin checksums (uses the publisher's .sha256 file when there is one)
-node scripts/pin-source.js packs/starter/pack.json
-# 3. build, sign, bundle
-scripts/weekly-release.sh packs/starter
+node bin/openpack.js build packs/starter --key keys/openpack.key   # downloads about 890 MB the first time
 ```
 
-The file name in the example follows Kiwix's usual pattern but its date is a placeholder.
+Things to know:
+
+- Kiwix 4.0.1 needs Android 7.1 or newer. On older phones the encyclopedia cannot be read on the
+  phone itself; it can still be read in a browser from a laptop running the server with kiwix-serve.
+- Kiwix replaces these files every few months and removes old ones. When the build reports a
+  missing file, look up the new date at download.kiwix.org/zim/wikipedia/, change the two URLs,
+  and run `node scripts/pin-source.js packs/starter/pack.json` to take the new published checksums.
+- With pictures: `wikipedia_my_all_maxi_2026-10.zim` (1.03 GB,
+  sha256 `f1b3db1d41458d3c73f99413d2c221e1a8a9fbdee2852ff951bbbf3f4fc9f573`).
+- Do not build this pack into the Android app: it would take its size twice on the phone. Build the
+  app with a small pack, and pass this one on as a pack `.zip` or phone to phone.

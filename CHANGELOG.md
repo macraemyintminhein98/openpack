@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Android app (`android/`), test build 0.3.0: the library in an app, a built-in pack, sharing to
+- Android app (`android/`), test build 0.4.0: the library in an app, a built-in pack, sharing to
   nearby phones over Wi-Fi or hotspot with a QR code, opening a new signed pack from a .zip, a notice editor.
   Built to keep going unattended: the app hands out its own installer and the pack to visitors, phones
   update each other (only missing files, resumable, signature checked first), sharing carries on with
@@ -13,6 +13,14 @@
 - The page no longer needs `fetch` or `Promise` (plain XMLHttpRequest), so never-updated browsers on
   Android 4.4 to 6 can load it. A test fails if a post-2013 browser feature is used. Lesson tabs wrap
   on 240-pixel screens. `OP_OLD=1` runs the browser suite with newer features removed.
+- PDF reader inside the page (`portal/pdfview.js` with PDF.js 1.10.100, Apache-2.0, in `portal/vendor/`):
+  PDFs open in the library on any phone browser and in the Android app, drawn page by page as they
+  scroll into view. Opened straight from a folder, a PDF stays a plain link. The example pack gains a
+  three-page PDF.
+- `packs/starter/pack.json` is now a real pack: Burmese Wikipedia (text only) and Wiktionary from Kiwix,
+  the Kiwix 4.0.1 reader app, and the nine lessons, every download pinned to a SHA-256. Built and
+  verified end to end (847 MB).
+- `docs/print/install-android.html`: a one-page printable sheet, Burmese and English, for installing the app.
 - `scripts/setup-keys.sh`: one command on your own computer makes the pack key, a spare, the app
   keystore and its settings, refuses to overwrite, checks nothing secret is tracked, then builds.
 - The Android app's own labels are now in the Burmese review sheet.

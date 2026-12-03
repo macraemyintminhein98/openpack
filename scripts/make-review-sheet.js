@@ -52,7 +52,8 @@ for (const k of Object.keys(aEn)) {
   if (aMy[k]) rows.push([`android.${k}`, 'Android app (%s, %1$d are filled in by the app: keep them)', aEn[k], aMy[k], '', '', '']);
 }
 
-const extra = [['bundle/START-HERE.txt', 'Instructions file'], ['README.my.md', 'Burmese README'], ['portal/index.html', 'Shown when JavaScript is off']];
+const extra = [['bundle/START-HERE.txt', 'Instructions file'], ['README.my.md', 'Burmese README'], ['portal/index.html', 'Shown when JavaScript is off'],
+  ['docs/print/install-android.html', 'Printed sheet: installing the Android app'], ['docs/print/one-page.html', 'Printed sheet: how to use']];
 for (const [file, label] of extra) {
   const lines = fs.readFileSync(path.join(root, file), 'utf8').split(/\r?\n/);
   lines.forEach((line, n) => {

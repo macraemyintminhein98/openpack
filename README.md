@@ -340,6 +340,7 @@ attribution shown on its library page.
 - [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md): how packs travel and how problems come back
 - [docs/PILOT.md](docs/PILOT.md): two-week pilot plan and feedback questions
 - [docs/print/one-page.html](docs/print/one-page.html): printable one-page instructions (Burmese and English)
+- [docs/print/install-android.html](docs/print/install-android.html): printable one-page sheet for installing the Android app
 - [docs/LEGAL-QUESTIONS.md](docs/LEGAL-QUESTIONS.md): what to ask a lawyer
 - [docs/NAMES.md](docs/NAMES.md): name options
 
