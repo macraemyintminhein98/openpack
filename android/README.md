@@ -2,7 +2,7 @@
 
 The library as an app. No browser steps, no Termux, no computer.
 
-Status: **test build 0.4.0. It has not been run on a real phone yet.** See "What has been tested".
+Status: **test build 0.5.0. It has not been run on a real phone yet.** See "What has been tested".
 
 ## What it does
 
@@ -46,6 +46,20 @@ no central server. Size was not a constraint; these were:
   The same code is checked on simulated Android 5, 9 and 14 on every change, and Android's own
   checker stops the build if anything calls a feature Android 4.4 does not have.
 
+## With a VPN switched on
+
+Most people in Myanmar keep a VPN on, so sharing has to live with one.
+
+| Where the VPN is | What happens | What the app does |
+|---|---|---|
+| On the phone that shares | The VPN gives the phone an extra address nobody nearby can reach | Android is asked which interfaces belong to a VPN or mobile data; those addresses are never shown or put in the QR code. Wi-Fi and hotspot addresses come first |
+| On a phone with the app, getting a pack | Its connections would be sent into the VPN tunnel | Every connection to the nearby phone is tied to the Wi-Fi network itself, which Android lets an app do around a VPN |
+| On a visitor's phone, in its browser | The browser sends the sharing address into the tunnel and the page never opens | The app cannot change another phone's browser. The share screen says to pause the VPN there. Or use More > "Send the app by Bluetooth or Quick Share", which needs no Wi-Fi; once they have the app, the row above applies |
+
+Limits: a VPN set to "block connections without VPN" overrides all of this, by design. When this
+phone is the hotspot itself there is no Wi-Fi network object to tie connections to, so plain
+connections are used. None of this has been confirmed on a real phone with a real VPN yet.
+
 ## What it does not do
 
 - No internet use at all. There are no Google services, no analytics, no crash reporting, no accounts.
@@ -60,6 +74,7 @@ no central server. Size was not a constraint; these were:
 
 Permissions, all granted without a prompt except the last:
 `INTERNET` (Android's name for opening any socket, including local ones),
+`ACCESS_NETWORK_STATE` (to tell Wi-Fi from a VPN or mobile data),
 `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK` (sharing with the screen off),
 `POST_NOTIFICATIONS` (Android 13+: shows the "sharing is on" notice; sharing works if refused).
 

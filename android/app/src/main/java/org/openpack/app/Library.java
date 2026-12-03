@@ -100,6 +100,7 @@ final class Library {
 
     synchronized void serve(boolean share) throws IOException {
         stopServer();
+        Nets.refresh(app); // which addresses are real Wi-Fi, which belong to a VPN
         PackServer s = new PackServer(builtinDir, pack.dir, pack.paths, noticesFile, appVersion);
         s.setZipName(pack.name + "-" + pack.version);
         try {

@@ -225,7 +225,8 @@
     var urls = shareUrls();
     return head + '<ol class="steps"><li>' + esc(t('share_s1')) + '</li><li>' + esc(t('share_s2')) + '</li><li>' + esc(t('share_s3')) + '</li></ol>' +
       '<div class="sharebox"><div class="qr">' + qrSvg(urls[0]) + '</div><p class="url-label">' + esc(t('share_addr')) + '</p>' +
-      urls.map(function (u) { return '<p class="url">' + esc(u) + '</p>'; }).join('') + '</div>' + takeAway();
+      urls.map(function (u) { return '<p class="url">' + esc(u) + '</p>'; }).join('') +
+      '<p class="filenote">' + esc(t('share_vpn')) + '</p></div>' + takeAway();
   }
   // When a phone running the app is sharing, visitors can take the app and the whole library
   // away with them, and then share it onwards themselves. Not shown on the sharing phone itself.

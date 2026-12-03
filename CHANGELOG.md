@@ -13,6 +13,11 @@
 - The page no longer needs `fetch` or `Promise` (plain XMLHttpRequest), so never-updated browsers on
   Android 4.4 to 6 can load it. A test fails if a post-2013 browser feature is used. Lesson tabs wrap
   on 240-pixel screens. `OP_OLD=1` runs the browser suite with newer features removed.
+- App 0.5.0-test, after the first real-phone report that sharing failed with a VPN on: VPN and
+  mobile-data addresses are never offered (asked from Android, not guessed from names); connections
+  to a nearby phone are tied to the Wi-Fi network so a VPN on this phone does not swallow them; the
+  app can be sent by Bluetooth or Quick Share with no Wi-Fi at all; the share screen says what to do
+  when the other phone's VPN blocks its browser. Not yet confirmed on a real phone.
 - PDF reader inside the page (`portal/pdfview.js` with PDF.js 1.10.100, Apache-2.0, in `portal/vendor/`):
   PDFs open in the library on any phone browser and in the Android app, drawn page by page as they
   scroll into view. Opened straight from a folder, a PDF stays a plain link. The example pack gains a

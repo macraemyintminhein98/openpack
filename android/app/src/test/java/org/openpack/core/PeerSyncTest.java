@@ -151,6 +151,32 @@ public class PeerSyncTest {
         }
     }
 
+    @Test public void everyConnectionGoesThroughTheChosenNetwork() throws Exception {
+        final int[] opened = {0, 0};
+        PeerSync.setNet(new PeerSync.Net() {
+            @Override public java.net.HttpURLConnection open(java.net.URL u) throws IOException { opened[0]++; return PeerSync.DIRECT.open(u); }
+            @Override public java.net.Socket socket() throws IOException { opened[1]++; return PeerSync.DIRECT.socket(); }
+        });
+        try {
+            PeerSync.fetch(PeerSync.look(base, keys), dest, null, keys, null);
+            assertEquals("3 manifest files and every content file", 3 + servedPack.paths.size(), opened[0]);
+            assertEquals(1, PeerSync.find(Arrays.asList("127.0.0.1"), server.port(), 500).size());
+            assertEquals("the search for phones uses it too", 1, opened[1]);
+        } finally {
+            PeerSync.setNet(null);
+        }
+    }
+
+    @Test public void vpnAndMobileDataAddressesAreNeverOffered() {
+        for (String n : new String[] {"tun0", "wg0", "ipsec1", "ppp0", "rmnet_data1", "ccmni0", "utun3", "xfrm-vpn", "v4-wlan0", "nordlynx"}) {
+            assertFalse(n, PackServer.isLocalLink(n));
+        }
+        for (String n : new String[] {"wlan0", "wlan1", "ap0", "swlan0", "softap0", "rndis0", "eth0", "bt-pan", "ap_br_wlan2"}) {
+            assertTrue(n, PackServer.isLocalLink(n));
+        }
+        for (String ip : PackServer.lanIps()) assertTrue(ip, PeerSync.isLocalAddress(ip));
+    }
+
     @Test public void looksAtTheHotspotOwnerFirst() {
         List<String> c = PeerSync.candidates(Arrays.asList("192.168.43.57"));
         assertEquals("192.168.43.1", c.get(0));

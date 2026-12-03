@@ -36,4 +36,6 @@
     <string name="note_title">OpenPack is sharing</string>
     <string name="note_text">Nearby phones can open the library. Tap to open.</string>
     <string name="share_bg">Sharing carries on when the screen is off. Keep the phone charging.</string>
+    <string name="send_app">Send the app by Bluetooth or Quick Share…</string>
+    <string name="share_vpn">If the page will not open on the other phone, its VPN is probably on. Pause the VPN there, or send the app with More &gt; Send the app.</string>
 </resources>

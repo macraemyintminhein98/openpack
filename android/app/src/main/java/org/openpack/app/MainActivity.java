@@ -193,6 +193,7 @@ public class MainActivity extends Activity {
             @Override public void run() {
                 try {
                     if (lib.pack == null) return;
+                    Nets.refresh(MainActivity.this);
                     if (want && PackServer.lanIps().isEmpty()) {
                         ui(new Runnable() {
                             @Override public void run() { showStatus(getString(R.string.no_network)); }
@@ -229,13 +230,15 @@ public class MainActivity extends Activity {
         io.execute(new Runnable() {
             @Override public void run() {
                 PackServer s = lib.server;
+                Nets.refresh(MainActivity.this);
                 final List<String> urls = PackServer.lanUrls(s == null ? Library.PORT : s.port());
                 ui(new Runnable() {
                     @Override public void run() {
                         if (!lib.sharing) return;
                         StringBuilder sb = new StringBuilder();
                         for (String u : urls) sb.append(sb.length() > 0 ? "   " : "").append(u);
-                        showStatus(getString(R.string.sharing_on, sb.toString()) + "\n" + getString(R.string.share_bg));
+                        showStatus(getString(R.string.sharing_on, sb.toString()) + "\n" + getString(R.string.share_bg)
+                            + "\n" + getString(R.string.share_vpn));
                     }
                 });
             }
@@ -248,6 +251,7 @@ public class MainActivity extends Activity {
         final List<String> labels = new ArrayList<String>();
         final List<Integer> ids = new ArrayList<Integer>();
         labels.add(getString(R.string.get_nearby)); ids.add(5);
+        labels.add(getString(R.string.send_app)); ids.add(6);
         labels.add(getString(R.string.open_pack)); ids.add(1);
         labels.add(getString(R.string.edit_notices)); ids.add(2);
         if (lib.usingImported()) { labels.add(getString(R.string.use_builtin)); ids.add(3); }
@@ -269,6 +273,7 @@ public class MainActivity extends Activity {
                     case 3: useBuiltin(); break;
                     case 4: about(); break;
                     case 5: getNearby(); break;
+                    case 6: sendApp(); break;
                     default: break;
                 }
             }
@@ -283,6 +288,7 @@ public class MainActivity extends Activity {
         showStatus(getString(R.string.looking));
         io.execute(new Runnable() {
             @Override public void run() {
+                Nets.refresh(MainActivity.this); // ties the search to Wi-Fi itself, around any VPN
                 final List<String> found = PeerSync.find(PeerSync.candidates(PackServer.lanIps()), Library.PORT, 400);
                 ui(new Runnable() {
                     @Override public void run() {
@@ -332,6 +338,7 @@ public class MainActivity extends Activity {
         io.execute(new Runnable() {
             @Override public void run() {
                 try {
+                    Nets.refresh(MainActivity.this);
                     final PeerSync.Offer offer = PeerSync.look(address, lib.keys);
                     final PackVerifier.Pack mine = lib.pack;
                     byte[] myManifest = PackVerifier.readSmall(new File(mine.dir, "manifest.json"), "manifest.json not found");
@@ -401,6 +408,21 @@ public class MainActivity extends Activity {
                 else showSharing();
             }
         });
+    }
+
+    /** Hands the app's own installer to Bluetooth, Quick Share and the like. Needs no Wi-Fi, so a VPN cannot get in the way. */
+    private void sendApp() {
+        try {
+            Uri u = ApkProvider.uri(getPackageName());
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType(ApkProvider.MIME);
+            i.putExtra(Intent.EXTRA_STREAM, u);
+            i.setClipData(android.content.ClipData.newRawUri(ApkProvider.NAME, u));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(i, getString(R.string.send_app)));
+        } catch (Exception e) {
+            flash(String.valueOf(e.getMessage()));
+        }
     }
 
     // ---- pack from a file

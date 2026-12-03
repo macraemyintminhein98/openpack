@@ -435,24 +435,52 @@ public final class PackServer {
     }
 
     /** This device's own addresses on Wi-Fi, hotspot, USB or cable links. */
+    /**
+     * Interface names Android itself says belong to a VPN or to mobile data. The app fills this in
+     * (see Nets.java); on a computer it stays empty and the name check below does the work.
+     */
+    private static volatile java.util.Set<String> notLocal = Collections.emptySet();
+
+    public static java.util.Set<String> nonLocalInterfaces() { return notLocal; }
+
+    public static void setNonLocalInterfaces(java.util.Set<String> names) {
+        notLocal = names == null ? Collections.<String>emptySet() : names;
+    }
+
+    /**
+     * This device's own addresses on Wi-Fi, hotspot, USB or cable links, the most likely one first
+     * (the QR code shows the first). VPN and mobile-data addresses are never offered: nobody
+     * nearby could reach them.
+     */
     public static List<String> lanIps() {
-        List<String> out = new ArrayList<String>();
+        List<String> first = new ArrayList<String>(), rest = new ArrayList<String>();
         try {
             for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
-                if (!ni.isUp() || ni.isLoopback() || !isLocalLink(ni.getName())) continue;
+                String name = ni.getName();
+                if (!ni.isUp() || ni.isLoopback() || ni.isPointToPoint() || !isLocalLink(name) || notLocal.contains(name)) continue;
                 for (InetAddress a : Collections.list(ni.getInetAddresses())) {
                     if (!(a instanceof Inet4Address) || a.isLoopbackAddress() || a.isLinkLocalAddress()) continue;
-                    if (!out.contains(a.getHostAddress())) out.add(a.getHostAddress());
+                    String ip = a.getHostAddress();
+                    if (!PeerSync.isLocalAddress(ip) || first.contains(ip) || rest.contains(ip)) continue;
+                    (isWifiLike(name) ? first : rest).add(ip);
                 }
             }
         } catch (Exception ignored) {}
-        return out;
+        first.addAll(rest);
+        return first;
+    }
+
+    static boolean isWifiLike(String name) {
+        String n = name == null ? "" : name.toLowerCase(Locale.ROOT);
+        return n.startsWith("wlan") || n.startsWith("ap") || n.startsWith("swlan") || n.startsWith("softap") || n.startsWith("wifi") || n.startsWith("wl");
     }
 
     static boolean isLocalLink(String name) {
         if (name == null) return false;
         String n = name.toLowerCase(Locale.ROOT);
-        String[] skip = {"rmnet", "ccmni", "pdp", "v4-", "clat", "tun", "ppp", "dummy", "ip6", "sit", "p2p-dev", "ifb", "epdg", "umts", "seth"};
+        // Mobile data, VPN tunnels of every common kind, and kernel helper interfaces.
+        String[] skip = {"rmnet", "ccmni", "pdp", "v4-", "clat", "tun", "tap", "ppp", "wg", "ipsec", "xfrm", "utun", "nordlynx", "proton",
+            "dummy", "ip6", "sit", "p2p-dev", "ifb", "epdg", "umts", "seth", "gre", "erspan", "ip_vti", "ip6_vti", "ip6tnl", "tunl"};
         for (String s : skip) if (n.startsWith(s)) return false;
         return true;
     }

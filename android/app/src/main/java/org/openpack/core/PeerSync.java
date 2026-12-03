@@ -42,6 +42,29 @@ public final class PeerSync {
 
     public interface Progress { void step(int done, int total, String path); }
 
+    /**
+     * How connections to another phone are made. The Android app replaces this with one that ties
+     * every connection to the Wi-Fi network itself, so that a VPN running on this phone does not
+     * swallow traffic meant for the phone next to it.
+     */
+    public interface Net {
+        HttpURLConnection open(URL url) throws IOException;
+        Socket socket() throws IOException;
+    }
+
+    public static final Net DIRECT = new Net() {
+        @Override public HttpURLConnection open(URL url) throws IOException {
+            return (HttpURLConnection) url.openConnection(Proxy.NO_PROXY); // never through a proxy
+        }
+        @Override public Socket socket() { return new Socket(); }
+    };
+
+    private static volatile Net net = DIRECT;
+
+    public static void setNet(Net n) { net = n == null ? DIRECT : n; }
+
+    public static Net net() { return net; }
+
     /** What another phone offers, already signature-checked. */
     public static final class Offer {
         public String base;
@@ -112,13 +135,14 @@ public final class PeerSync {
         for (final String ip : ips) {
             jobs.add(pool.submit(new Callable<String>() {
                 @Override public String call() {
-                    Socket s = new Socket();
+                    Socket s = null;
                     try {
+                        s = net.socket();
                         s.connect(new InetSocketAddress(ip, port), timeoutMs);
                     } catch (IOException e) {
                         return null;
                     } finally {
-                        try { s.close(); } catch (IOException ignored) {}
+                        try { if (s != null) s.close(); } catch (IOException ignored) {}
                     }
                     try {
                         String base = "http://" + ip + ":" + port + "/";
@@ -290,7 +314,7 @@ public final class PeerSync {
     private static HttpURLConnection open(String url, int timeoutMs) throws IOException {
         URL u = new URL(url);
         if (!"http".equals(u.getProtocol()) || !isLocalAddress(u.getHost())) throw new IOException("not a nearby address");
-        HttpURLConnection c = (HttpURLConnection) u.openConnection(Proxy.NO_PROXY); // never through a proxy
+        HttpURLConnection c = net.open(u);
         c.setConnectTimeout(Math.min(timeoutMs, 5000));
         c.setReadTimeout(timeoutMs);
         c.setInstanceFollowRedirects(false); // a redirect could point somewhere that is not nearby

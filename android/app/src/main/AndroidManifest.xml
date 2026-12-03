@@ -4,6 +4,8 @@
     <!-- Needed to open a local socket and serve the library to phones on the same Wi-Fi.
          The app never contacts the internet. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the app tell Wi-Fi from a VPN or mobile data, so sharing still works with a VPN on. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- These three keep sharing alive when the screen is off. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -30,6 +32,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="${applicationId}.apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <service
             android:name=".ShareService"
             android:exported="false"

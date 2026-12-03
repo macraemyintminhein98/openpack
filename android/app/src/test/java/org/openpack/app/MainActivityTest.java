@@ -151,6 +151,61 @@ public class MainActivityTest {
         assertFalse(lib.importedDir.exists());
     }
 
+    @Test public void theAppCanBeSentWithoutAnyNetwork() throws Exception {
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        waitForPage(a);
+        android.net.Uri u = ApkProvider.uri(a.getPackageName());
+        ApkProvider p = Robolectric.setupContentProvider(ApkProvider.class, a.getPackageName() + ".apk");
+        assertEquals(ApkProvider.MIME, p.getType(u));
+        android.database.Cursor c = p.query(u, null, null, null, null);
+        assertTrue(c.moveToFirst());
+        assertEquals("OpenPack.apk", c.getString(c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)));
+        try {
+            p.openFile(u, "w");
+            fail("the installer must be read-only");
+        } catch (java.io.FileNotFoundException expected) {}
+        Nets.refresh(a); // must not throw on any Android version, with or without networks
+    }
+
+    @Test public void withAVpnOnItsAddressIsNeverOfferedAndNearbyTrafficIsTiedToWifi() throws Exception {
+        android.content.Context c = RuntimeEnvironment.getApplication();
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+        org.robolectric.shadows.ShadowConnectivityManager scm = shadowOf(cm);
+        scm.clearAllNetworks();
+        addNetwork(scm, 101, android.net.NetworkCapabilities.TRANSPORT_WIFI, "wlan0");
+        addNetwork(scm, 102, android.net.NetworkCapabilities.TRANSPORT_VPN, "myvpn7");      // a VPN with a name no list would guess
+        addNetwork(scm, 103, android.net.NetworkCapabilities.TRANSPORT_CELLULAR, "radio9");
+        try {
+            Nets.refresh(c);
+            assertTrue(PackServer.nonLocalInterfaces().contains("myvpn7"));
+            assertTrue(PackServer.nonLocalInterfaces().contains("radio9"));
+            assertFalse(PackServer.nonLocalInterfaces().contains("wlan0"));
+            assertNotSame("connections to nearby phones go through the Wi-Fi network itself", org.openpack.core.PeerSync.DIRECT, org.openpack.core.PeerSync.net());
+
+            // Hotspot owner with only a VPN and mobile data: nothing to tie to, plain connections are used.
+            scm.clearAllNetworks();
+            addNetwork(scm, 102, android.net.NetworkCapabilities.TRANSPORT_VPN, "myvpn7");
+            Nets.refresh(c);
+            assertSame(org.openpack.core.PeerSync.DIRECT, org.openpack.core.PeerSync.net());
+            assertTrue(PackServer.nonLocalInterfaces().contains("myvpn7"));
+        } finally {
+            PackServer.setNonLocalInterfaces(null);
+            org.openpack.core.PeerSync.setNet(null);
+        }
+    }
+
+    private static void addNetwork(org.robolectric.shadows.ShadowConnectivityManager scm, int id, int transport, String iface) {
+        android.net.Network n = org.robolectric.shadows.ShadowNetwork.newInstance(id);
+        android.net.NetworkCapabilities caps = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance();
+        shadowOf(caps).addTransportType(transport);
+        android.net.LinkProperties lp = new android.net.LinkProperties();
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(lp, "setInterfaceName",
+            org.robolectric.util.ReflectionHelpers.ClassParameter.from(String.class, iface));
+        scm.addNetwork(n, null);
+        scm.setNetworkCapabilities(n, caps);
+        scm.setLinkProperties(n, lp);
+    }
+
     private static void zip(File dir, ByteArrayOutputStream out, boolean damage) throws Exception {
         ZipOutputStream z = new ZipOutputStream(out);
         add(z, dir, "", damage);
