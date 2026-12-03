@@ -14,27 +14,35 @@ adding it**: collections mix licences.
 
 ## Starter pack
 
-`packs/starter/pack.json` is a real, buildable pack (about 850 MB):
+`packs/starter/pack.json` is a real, buildable pack (about 925 MB):
 
 | Item | File | Size | Licence |
 |---|---|---|---|
 | Wikipedia in Burmese, text only | `wikipedia_my_all_nopic_2026-10.zim` (Kiwix) | 717 MB | CC BY-SA 4.0 |
 | Wiktionary in Burmese | `wiktionary_my_all_nopic_2026-10.zim` (Kiwix) | 72 MB | CC BY-SA 4.0 |
-| Kiwix 4.0.1 reader app | `org.kiwix.kiwixmobile.standalone-4.0.1.apk` | 99 MB | GPL-3.0, source linked |
+| PhET science and maths simulations in Burmese | `phet_my_all_2026-11.zim` (Kiwix) | 19 MB | CC BY 4.0 |
+| Kiwix 4.0.1 reader, Android 7.1 and newer | `org.kiwix.kiwixmobile.standalone-4.0.1.apk` | 99 MB | GPL-3.0, source linked |
+| Kiwix 3.7.1 reader, Android 5 to 7.0 | `kiwix-3.7.1.apk` | 62 MB | GPL-3.0, source linked |
 | The nine survival lessons | built in | small | CC0 |
 
-Every download is pinned to a SHA-256: the two `.zim` values are the ones Kiwix publishes next to
-the files; the app's was computed from a download whose MD5 matched the one Kiwix publishes.
+Every download is pinned to a SHA-256: the `.zim` values are the ones Kiwix publishes next to
+the files; the two apps' were computed from downloads whose MD5 matched the ones Kiwix publishes.
 The build stops if a file ever differs.
 
 ```bash
-node bin/openpack.js build packs/starter --key keys/openpack.key   # downloads about 890 MB the first time
+node bin/openpack.js build packs/starter --key keys/openpack.key   # downloads about 970 MB the first time
 ```
 
 Things to know:
 
-- Kiwix 4.0.1 needs Android 7.1 or newer. On older phones the encyclopedia cannot be read on the
-  phone itself; it can still be read in a browser from a laptop running the server with kiwix-serve.
+- Two readers are included because Kiwix 4 needs Android 7.1. Kiwix 3.7.1 is the newest release
+  that still installs on Android 5 to 7.0. It has not been tried here against these 2026 files.
+  Android 4.4 has no Kiwix that reads today's files; there the encyclopedia can be read in a
+  browser from a laptop running the server with kiwix-serve.
+- Not included, and why: Burmese children's storybooks on StoryWeaver and Let's Read (40 titles
+  found) cannot be downloaded without an account and their licence is set per title, so each needs
+  a person to download it and note its licence. No openly licensed Burmese health booklet was
+  found; WHO, UNICEF and Hesperian material needs written permission.
 - Kiwix replaces these files every few months and removes old ones. When the build reports a
   missing file, look up the new date at download.kiwix.org/zim/wikipedia/, change the two URLs,
   and run `node scripts/pin-source.js packs/starter/pack.json` to take the new published checksums.

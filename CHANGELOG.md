@@ -18,8 +18,9 @@
   scroll into view. Opened straight from a folder, a PDF stays a plain link. The example pack gains a
   three-page PDF.
 - `packs/starter/pack.json` is now a real pack: Burmese Wikipedia (text only) and Wiktionary from Kiwix,
-  the Kiwix 4.0.1 reader app, and the nine lessons, every download pinned to a SHA-256. Built and
-  verified end to end (847 MB).
+  PhET science and maths simulations in Burmese, Kiwix readers for new phones (4.0.1) and old ones
+  (3.7.1, Android 5+), and the nine lessons, every download pinned to a SHA-256. Built and verified
+  end to end (924 MB).
 - `docs/print/install-android.html`: a one-page printable sheet, Burmese and English, for installing the app.
 - `scripts/setup-keys.sh`: one command on your own computer makes the pack key, a spare, the app
   keystore and its settings, refuses to overwrite, checks nothing secret is tracked, then builds.

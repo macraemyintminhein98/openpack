@@ -5,8 +5,24 @@
   "version": "auto",
   "default_lang": "my",
   "categories": [
-    { "id": "reference", "title": "Knowledge", "title_my": "ဗဟုသုတ", "icon": "book" },
-    { "id": "apps", "title": "Apps", "title_my": "အက်ပ်များ", "icon": "apps" }
+    {
+      "id": "reference",
+      "title": "Knowledge",
+      "title_my": "ဗဟုသုတ",
+      "icon": "book"
+    },
+    {
+      "id": "science",
+      "title": "Science and maths",
+      "title_my": "သိပ္ပံနှင့် သင်္ချာ",
+      "icon": "star"
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "title_my": "အက်ပ်များ",
+      "icon": "apps"
+    }
   ],
   "items": [
     {
@@ -42,11 +58,27 @@
       }
     },
     {
+      "id": "phet-my",
+      "title": "PhET science and maths simulations (Burmese)",
+      "title_my": "PhET သိပ္ပံနှင့် သင်္ချာ လက်တွေ့စမ်းသပ်မှုများ (မြန်မာ)",
+      "description": "Interactive experiments you can play with: forces, electricity, fractions and more. November 2026 copy. Open it with the Kiwix app.",
+      "description_my": "ကိုယ်တိုင် စမ်းကြည့်နိုင်သော လက်တွေ့စမ်းသပ်မှုများ - အား၊ လျှပ်စစ်၊ အပိုင်းဂဏန်း စသည်။ ၂၀၂၆ နိုဝင်ဘာလ မိတ္တူ။ Kiwix အက်ပ်ဖြင့် ဖွင့်ပါ။",
+      "category": "science",
+      "kind": "zim",
+      "license": "CC-BY-4.0",
+      "attribution": "PhET Interactive Simulations, University of Colorado Boulder, packaged by Kiwix",
+      "source": {
+        "type": "http",
+        "url": "https://download.kiwix.org/zim/phet/phet_my_all_2026-11.zim",
+        "sha256": "304d0d97b85ee90c0faaaf57ddaed30d8420c5668f9b33016d34ac3bab77b471"
+      }
+    },
+    {
       "id": "kiwix-android",
-      "title": "Kiwix 4.0.1: reader for the encyclopedia and dictionary",
-      "title_my": "Kiwix 4.0.1 - စွယ်စုံကျမ်းနှင့် အဘိဓာန် ဖတ်ရန် အက်ပ်",
-      "description": "Install this, then open the Wikipedia and Wiktionary files with it. Needs Android 7.1 or newer.",
-      "description_my": "ဤအက်ပ်ကို ထည့်သွင်းပြီး ဝီကီပီးဒီးယားနှင့် ဝစ်ရှင်နရီ ဖိုင်များကို ဖွင့်ပါ။ Android 7.1 နှင့်အထက် လိုအပ်သည်။",
+      "title": "Kiwix 4.0.1 reader, for Android 7.1 and newer",
+      "title_my": "Kiwix 4.0.1 ဖတ်ရန်အက်ပ် - Android 7.1 နှင့်အထက်အတွက်",
+      "description": "Install this, then open the Wikipedia, Wiktionary and science files with it. For newer phones.",
+      "description_my": "ဤအက်ပ်ကို ထည့်သွင်းပြီး ဝီကီပီးဒီးယား၊ ဝစ်ရှင်နရီနှင့် သိပ္ပံဖိုင်များကို ဖွင့်ပါ။ ဖုန်းအသစ်များအတွက်။",
       "category": "apps",
       "kind": "apk",
       "license": "GPL-3.0",
@@ -56,6 +88,23 @@
         "type": "http",
         "url": "https://download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-4.0.1.apk",
         "sha256": "1492b07b7982608f3a702c88fa6b963e2a0293291ebd73c0ad6cee564fb0f200"
+      }
+    },
+    {
+      "id": "kiwix-android-old",
+      "title": "Kiwix 3.7.1 reader, for Android 5 to 7.0",
+      "title_my": "Kiwix 3.7.1 ဖတ်ရန်အက်ပ် - Android 5 မှ 7.0 အတွက်",
+      "description": "The same reader for older phones. Use this one if the newer Kiwix will not install.",
+      "description_my": "ဖုန်းအဟောင်းများအတွက် ဖတ်ရန်အက်ပ်။ Kiwix အသစ်ကို ထည့်သွင်း၍ မရလျှင် ဤအက်ပ်ကို သုံးပါ။",
+      "category": "apps",
+      "kind": "apk",
+      "license": "GPL-3.0",
+      "attribution": "Kiwix",
+      "source_code": "https://github.com/kiwix/kiwix-android",
+      "source": {
+        "type": "http",
+        "url": "https://download.kiwix.org/release/kiwix-android/kiwix-3.7.1.apk",
+        "sha256": "a9f13e2633fb2099576a3e5f52734f2adca67d408c79b59051c64c499dcdf420"
       }
     }
   ]

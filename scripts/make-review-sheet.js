@@ -37,6 +37,15 @@ for (const meta of lessonIndex.lessons) {
   (l.tips || []).forEach((s, n) => rows.push([`${id}: tip ${n + 1}`, 'Lesson "Tips" tab', s.en, s.my, '', '', '']));
 }
 
+// Starter pack: what people see on its tiles and cards.
+const starter = JSON.parse(fs.readFileSync(path.join(root, 'packs/starter/pack.json'), 'utf8'));
+rows.push(['starter pack: title', 'Starter pack', starter.title, starter.title_my, '', '', '']);
+for (const c of starter.categories || []) rows.push([`starter pack: category ${c.id}`, 'Starter pack tile', c.title, c.title_my, '', '', '']);
+for (const it of starter.items) {
+  rows.push([`starter pack: ${it.id} title`, 'Starter pack card', it.title, it.title_my, '', '', '']);
+  if (it.description_my) rows.push([`starter pack: ${it.id} description`, 'Starter pack card', it.description, it.description_my, '', '', '']);
+}
+
 // Android app: its own buttons, menu, dialogs and notification.
 const xml = (f) => {
   const out = {};
