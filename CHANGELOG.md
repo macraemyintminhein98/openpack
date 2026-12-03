@@ -13,6 +13,13 @@
 - The page no longer needs `fetch` or `Promise` (plain XMLHttpRequest), so never-updated browsers on
   Android 4.4 to 6 can load it. A test fails if a post-2013 browser feature is used. Lesson tabs wrap
   on 240-pixel screens. `OP_OLD=1` runs the browser suite with newer features removed.
+- Redesign (app 0.6.0-test) after the first real-phone feedback that it looked basic. The page and
+  the app's own bar now follow one design language, public signage: white ground, black rules, heavy
+  type, one flat colour per category on its tile, heading and buttons, a yellow plate for notices and
+  the Share button, green while sharing is on. No cream background, outlined rounded cards, pills or
+  coloured side borders. Measured across nine screens at 360px: type styles 25 to 13, spacing values
+  14 to 9, corner radii 6 to 1, tap targets under 44px 1 to 0, contrast failures 0 to 0. The rules
+  are written at the top of `portal/style.css`.
 - App 0.5.0-test, after the first real-phone report that sharing failed with a VPN on: VPN and
   mobile-data addresses are never offered (asked from Android, not guessed from names); connections
   to a nearby phone are tied to the Wi-Fi network so a VPN on this phone does not swallow them; the

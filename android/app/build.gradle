@@ -10,8 +10,8 @@ android {
         applicationId 'org.openpack.app'
         minSdk 19            // Android 4.4 (2013)
         targetSdk 34
-        versionCode 5
-        versionName '0.5.0-test'
+        versionCode 6
+        versionName '0.6.0-test'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

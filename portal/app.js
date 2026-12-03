@@ -132,13 +132,13 @@
     var inReader = canReadPdf(i);
     var href = d.lesson ? '#/l/' + encodeURIComponent(i.id) : d.kiwix ? 'kiwix/' : inReader ? '#/pdf/' + encodeURIComponent(i.id) : encodeURI(i.path);
     var rows = '<dt>' + esc(t('d_size')) + '</dt><dd>' + size(i.bytes) + '</dd>' +
-      '<dt>' + esc(t('d_license')) + '</dt><dd>' + esc(i.license) + (i.non_commercial ? ' · ' + esc(t('d_noncommercial')) : '') + '</dd>' +
+      '<dt>' + esc(t('d_license')) + '</dt><dd>' + esc(i.license) + (i.non_commercial ? ', ' + esc(t('d_noncommercial')) : '') + '</dd>' +
       (i.attribution ? '<dt>' + esc(t('d_by')) + '</dt><dd>' + esc(i.attribution) + '</dd>' : '') +
       (i.source_code ? '<dt>' + esc(t('d_source')) + '</dt><dd><a href="' + esc(i.source_code) + '">' + esc(i.source_code) + '</a></dd>' : '') +
       '<dt>' + esc(t('d_hash')) + '</dt><dd class="hash">' + esc(i.sha256) + '</dd>';
-    return '<article class="card"><h3>' + esc(pick(i, 'title')) + '</h3>' +
+    return '<article class="card ' + catK(i.category) + '"><h3>' + esc(pick(i, 'title')) + '</h3>' +
       (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
-      '<p class="kind">' + esc(t(d.type)) + ' · ' + size(i.bytes) + '</p>' +
+      '<p class="kind"><span>' + esc(t(d.type)) + '</span><span>' + size(i.bytes) + '</span></p>' +
       '<a class="act" href="' + href + '"' + (d.dl ? ' download' : '') + '>' + ic(d.icon) + esc(t(d.act)) + '</a>' +
       (d.apk ? '<p class="note">' + esc(t('install_note')) + ' <a href="#/help">' + esc(t('help')) + '</a></p>' : '') +
       '<details><summary>' + esc(t('details')) + '</summary><dl>' + rows + '</dl></details></article>';
@@ -170,10 +170,9 @@
   function viewHome() {
     var cats = categoryIds();
     var tiles = cats.map(function (c) {
-      return '<a class="tile" href="#/c/' + encodeURIComponent(c.id) + '">' + ic(c.icon) + '<b>' + esc(c.title) + '</b><span>' + esc(t('items_n', { n: c.count })) + '</span></a>';
+      return '<a class="tile ' + catK(c.id) + '" href="#/c/' + encodeURIComponent(c.id) + '">' + ic(c.icon) + '<b>' + esc(c.title) + '</b><span>' + esc(t('items_n', { n: c.count })) + '</span></a>';
     }).join('');
     return '<p class="tagline">' + esc(t('app_tagline')) + '</p>' +
-      '<span class="badge">' + esc(t('offline_badge')) + '</span>' +
       searchForm('') +
       (state.features.notices ? '<a class="noticebar" href="#/notices">' + ic('megaphone') + '<span>' + esc(t('notices_n', { n: state.features.notices })) + '</span>' + ic('chevron') + '</a>' : '') +
       '<h3 class="sub">' + esc(t('browse')) + '</h3><div class="tiles">' + tiles + '</div>' +
@@ -184,7 +183,14 @@
     var rows = itemsIn(id);
     if (!rows.length) { return backBtn() + emptyBox(); }
     var c = catInfo(id);
-    return backBtn() + '<h2 class="title">' + ic(c.icon) + ' ' + esc(c.title) + '</h2>' + rows.map(card).join('');
+    return backBtn() + '<h2 class="title plate ' + catK(id) + '">' + ic(c.icon) + '<span>' + esc(c.title) + '</span></h2>' + rows.map(card).join('');
+  }
+  // Each category keeps one colour everywhere: its tile, its heading and the buttons of its items.
+  // Like the line colours on a transit map, it tells people where they are without reading.
+  function catK(id) {
+    var cs = categoryIds();
+    for (var n = 0; n < cs.length; n++) { if (cs[n].id === id) { return 'k' + (n % 8); } }
+    return 'k7';
   }
   function viewSearch(q) {
     var rows = q.replace(/\s/g, '') ? search(q) : [];

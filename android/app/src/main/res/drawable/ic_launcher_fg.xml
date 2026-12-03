@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- An open book -->
-    <path android:fillColor="#FFFFFF" android:pathData="M30,38 C38,34 46,34 53,39 L53,76 C46,71 38,71 30,75 Z" />
-    <path android:fillColor="#FBE9DC" android:pathData="M78,38 C70,34 62,34 55,39 L55,76 C62,71 70,71 78,75 Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round"
-        android:pathData="M61,48 C65,46 69,46 72,47 M61,56 C65,54 69,54 72,55" />
+    <!-- An open book over a yellow rule -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33,36 L40,33 L47,33.5 L53,37 L53,68 L47,64.5 L40,64 L33,67 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M75,36 L68,33 L61,33.5 L55,37 L55,68 L61,64.5 L68,64 L75,67 Z" />
+    <path android:fillColor="#FFD400" android:pathData="M33,72 L75,72 L75,76 L33,76 Z" />
 </vector>

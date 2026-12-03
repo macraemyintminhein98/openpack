@@ -236,7 +236,7 @@ def run_flow(b, base_url, tag, served):
     check(tag + ': settings fit 360px at largest text', no_overflow(page))
     page.screenshot(path=SHOTS + tag + '-7-settings-xl.png')
     page.click('[data-do=theme][data-val="dark"]')
-    check(tag + ': dark colours apply', page.evaluate('getComputedStyle(document.body).backgroundColor') == 'rgb(21, 19, 15)')
+    check(tag + ': dark colours apply', page.evaluate('getComputedStyle(document.body).backgroundColor') == 'rgb(14, 14, 14)')
     page.goto(base_url + '#/')
     page.wait_for_selector('.tile')
     check(tag + ': home fits 360px at largest text', no_overflow(page))

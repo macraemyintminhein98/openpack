@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
             font = Typeface.DEFAULT;
             fontBold = Typeface.DEFAULT_BOLD;
         }
-        shareBtn.setTypeface(font);
+        shareBtn.setTypeface(fontBold);
         more.setTypeface(font);
         status.setTypeface(font);
 
@@ -238,7 +238,7 @@ public class MainActivity extends Activity {
                         StringBuilder sb = new StringBuilder();
                         for (String u : urls) sb.append(sb.length() > 0 ? "   " : "").append(u);
                         showStatus(getString(R.string.sharing_on, sb.toString()) + "\n" + getString(R.string.share_bg)
-                            + "\n" + getString(R.string.share_vpn));
+                            + "\n" + getString(R.string.share_vpn), true);
                     }
                 });
             }
@@ -615,7 +615,16 @@ public class MainActivity extends Activity {
     }
 
     private void ui(Runnable r) { if (!isFinishing()) runOnUiThread(r); }
-    private void showStatus(String s) { main.removeCallbacksAndMessages(status); status.setText(s); status.setVisibility(View.VISIBLE); }
+    private void showStatus(String s) { showStatus(s, false); }
+
+    /** Yellow with black words for a notice; green with white words while sharing is on. */
+    private void showStatus(String s, boolean sharingOn) {
+        main.removeCallbacksAndMessages(status);
+        status.setBackgroundColor(sharingOn ? 0xFF1B7A3D : 0xFFFFD400);
+        status.setTextColor(sharingOn ? 0xFFFFFFFF : 0xFF111111);
+        status.setText(s);
+        status.setVisibility(View.VISIBLE);
+    }
     private void hideStatus() { main.removeCallbacksAndMessages(status); status.setVisibility(View.GONE); }
 
     /** A message that shows for a few seconds in the app's own font, then gives way to the sharing line. */

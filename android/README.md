@@ -2,7 +2,7 @@
 
 The library as an app. No browser steps, no Termux, no computer.
 
-Status: **test build 0.5.0. It has not been run on a real phone yet.** See "What has been tested".
+Status: **test build 0.6.0. It has not been run on a real phone yet.** See "What has been tested".
 
 ## What it does
 
